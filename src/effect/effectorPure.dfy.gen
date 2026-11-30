@@ -2,7 +2,7 @@
 
 datatype Mode = allow | deny | allow_and_deny | priority
 
-datatype Eft = allow | deny | indeterminate
+datatype Eft = allow | indeterminate | deny
 
 datatype EffectState = EffectState(res: bool, recorded: bool, done: bool)
 

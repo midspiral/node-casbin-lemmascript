@@ -12,8 +12,8 @@ deriving Repr, Inhabited, DecidableEq
 
 inductive Eft where
   | allow : Eft
-  | deny : Eft
   | indeterminate : Eft
+  | deny : Eft
 deriving Repr, Inhabited, DecidableEq
 
 structure EffectState where
