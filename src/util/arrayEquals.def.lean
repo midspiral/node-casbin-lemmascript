@@ -11,8 +11,8 @@ method arrayEquals (a : Array String) (b : Array String) returns (res : Bool)
   ensures ensures_2: (res = true → ∀ k : Nat, k < a.size → a[k]! = b[k]! : Prop)
   ensures ensures_3: (res = false → a.size = b.size → ∃ k : Nat, k < a.size ∧ a[k]! ≠ b[k]! : Prop)
   do
-    let aLen := a.size
-    let bLen := b.size
+    let aLen : Nat := a.size
+    let bLen : Nat := b.size
     if aLen ≠ bLen then
       return false
     let mut result : Bool := true
@@ -21,7 +21,7 @@ method arrayEquals (a : Array String) (b : Array String) returns (res : Bool)
       invariant invariant_1: (i ≤ aLen : Prop)
       invariant invariant_2: (result = true → ∀ k : Nat, k < i → a[k]! = b[k]! : Prop)
       invariant invariant_3: (result = false → ∃ k : Nat, k < aLen ∧ a[k]! ≠ b[k]! : Prop)
-      decreasing aLen - i
+      decreasing Int.toNat ((aLen : Int) - (i : Int))
       done_with (result = false ∨ ¬(i < aLen) : Prop)
     do
       if a[i]! ≠ b[i]! then
