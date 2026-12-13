@@ -21,7 +21,7 @@ method arrayEquals (a : Array String) (b : Array String) returns (res : Bool)
       invariant invariant_1: (i ≤ aLen : Prop)
       invariant invariant_2: (result = true → ∀ k : Nat, k < i → a[k]! = b[k]! : Prop)
       invariant invariant_3: (result = false → ∃ k : Nat, k < aLen ∧ a[k]! ≠ b[k]! : Prop)
-      decreasing Int.toNat ((aLen : Int) - (i : Int))
+      decreasing aLen - i
       done_with (result = false ∨ ¬(i < aLen) : Prop)
     do
       if a[i]! ≠ b[i]! then

@@ -18,7 +18,7 @@ method ruleMatches (rule : Array String) (fieldValues : Array String) (fieldInde
       invariant invariant_1: (i ≤ numFields : Prop)
       invariant invariant_2: (matched = true → ∀ k : Nat, k < i → fieldValues[k]! = "" ∨ rule[fieldIndex + k]! = fieldValues[k]! : Prop)
       invariant invariant_3: (matched = false → ∃ k : Nat, k < numFields ∧ fieldValues[k]! ≠ "" ∧ rule[fieldIndex + k]! ≠ fieldValues[k]! : Prop)
-      decreasing Int.toNat ((numFields : Int) - (i : Int))
+      decreasing numFields - i
       done_with (matched = false ∨ ¬(i < numFields) : Prop)
     do
       if fieldValues[i]! ≠ "" then
@@ -37,7 +37,7 @@ method filterPolicies (policies : Array (Array String)) (fieldValues : Array Str
     let mut i : Nat := 0
     while i < numPolicies
       invariant invariant_1: (i ≤ numPolicies : Prop)
-      decreasing Int.toNat ((numPolicies : Int) - (i : Int))
+      decreasing numPolicies - i
     do
       let _t0 ← ruleMatches policies[i]! fieldValues fieldIndex numFields
       if _t0 then

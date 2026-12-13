@@ -26,7 +26,7 @@ method processEffects (mode : Mode) (effects : Array Eft) returns (res : EffectS
       invariant invariant_1: (i ≤ effects.size : Prop)
       invariant invariant_2: (mode = Mode.allow → state.done = true → state.res = true : Prop)
       invariant invariant_3: (mode = Mode.deny → state.done = true → state.res = false : Prop)
-      decreasing Int.toNat ((effects.size : Int) - (i : Int))
+      decreasing effects.size - i
     do
       state ← pushEffectStep mode effects[i]! state
       i := i + 1
