@@ -11,8 +11,8 @@ method arrayEquals (a : Array String) (b : Array String) returns (res : Bool)
   ensures ensures_2: (res = true → ∀ k : Nat, k < a.size → a[k]! = b[k]! : Prop)
   ensures ensures_3: (res = false → a.size = b.size → ∃ k : Nat, k < a.size ∧ a[k]! ≠ b[k]! : Prop)
   do
-    let aLen := a.size
-    let bLen := b.size
+    let aLen : Nat := a.size
+    let bLen : Nat := b.size
     if aLen ≠ bLen then
       return false
     let mut result : Bool := true
