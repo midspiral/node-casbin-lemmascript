@@ -296,74 +296,74 @@ theorem denyNone_order_independent (efts : List Eft) (i : Nat) (hne : efts ≠ [
 -- Per-step Hoare triples (Velvet)
 -- ═══════════════════════════════════════════════════════════
 
-open Std.Internal.Do in
+open Std.WP in
 theorem doneIsStable (mode : Mode) (eft : Eft) (state : EffectState)
     (h : state.done = true) :
     Triple (pushEffectStep mode eft state)
            (state.done = true)
-           (fun res => res = state) False := by
+           (fun res => res = state) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
 
-open Std.Internal.Do in
+open Std.WP in
 theorem allowSome_allowSetsTrue (eft : Eft) (state : EffectState)
     (h1 : state.done = false) (h2 : eft = Eft.allow) :
     Triple (pushEffectStep Mode.allow eft state)
            (state.done = false ∧ eft = Eft.allow)
-           (fun res => res.res = true ∧ res.done = true) False := by
+           (fun res => res.res = true ∧ res.done = true) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
 
-open Std.Internal.Do in
+open Std.WP in
 theorem denyNone_nonDenyKeepsTrue (eft : Eft) (state : EffectState)
     (h1 : state.done = false) (h2 : eft ≠ Eft.deny) :
     Triple (pushEffectStep Mode.deny eft state)
            (state.done = false ∧ eft ≠ Eft.deny)
-           (fun res => res.res = true) False := by
+           (fun res => res.res = true) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
 
-open Std.Internal.Do in
+open Std.WP in
 theorem denyNone_denySetsfalse (eft : Eft) (state : EffectState)
     (h1 : state.done = false) (h2 : eft = Eft.deny) :
     Triple (pushEffectStep Mode.deny eft state)
            (state.done = false ∧ eft = Eft.deny)
-           (fun res => res.res = false ∧ res.done = true) False := by
+           (fun res => res.res = false ∧ res.done = true) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
 
-open Std.Internal.Do in
+open Std.WP in
 theorem allowAndDeny_allowSetsTrue (eft : Eft) (state : EffectState)
     (h1 : state.done = false) (h2 : eft = Eft.allow) :
     Triple (pushEffectStep Mode.allow_and_deny eft state)
            (state.done = false ∧ eft = Eft.allow)
-           (fun res => res.res = true ∧ res.done = false) False := by
+           (fun res => res.res = true ∧ res.done = false) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
 
-open Std.Internal.Do in
+open Std.WP in
 theorem allowAndDeny_denyOverrides (eft : Eft) (state : EffectState)
     (h1 : state.done = false) (h2 : eft = Eft.deny) :
     Triple (pushEffectStep Mode.allow_and_deny eft state)
            (state.done = false ∧ eft = Eft.deny)
-           (fun res => res.res = false ∧ res.done = true) False := by
+           (fun res => res.res = false ∧ res.done = true) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
 
-open Std.Internal.Do in
+open Std.WP in
 theorem priority_decidesOnNonIndeterminate (eft : Eft) (state : EffectState)
     (h1 : state.done = false) (h2 : eft ≠ Eft.indeterminate) :
     Triple (pushEffectStep Mode.priority eft state)
            (state.done = false ∧ eft ≠ Eft.indeterminate)
-           (fun res => res.done = true ∧ res.res = (eft = Eft.allow)) False := by
+           (fun res => res.done = true ∧ res.res = (eft = Eft.allow)) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
 
-open Std.Internal.Do in
+open Std.WP in
 theorem priority_indeterminateSkips (state : EffectState)
     (h : state.done = false) :
     Triple (pushEffectStep Mode.priority Eft.indeterminate state)
            (state.done = false)
-           (fun res => res.done = false) False := by
+           (fun res => res.done = false) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
 
-open Std.Internal.Do in
+open Std.WP in
 theorem allowMode_preserves_doneImpliesRes (eft : Eft) (state : EffectState)
     (h : state.done = true → state.res = true) :
     Triple (pushEffectStep Mode.allow eft state)
            (state.done = true → state.res = true)
-           (fun res => res.done = true → res.res = true) False := by
+           (fun res => res.done = true → res.res = true) (fun _ => False) := by
   velvet_vcgen [pushEffectStep] with finish [Pure.pushEffectStep]
